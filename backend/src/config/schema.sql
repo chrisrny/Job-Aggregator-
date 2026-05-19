@@ -6,12 +6,14 @@ CREATE TABLE IF NOT EXISTS users (
   role VARCHAR(50) DEFAULT 'user' CHECK (role IN ('user', 'admin')),
   first_name VARCHAR(100),
   last_name VARCHAR(100),
+  phone VARCHAR(30),
   created_at TIMESTAMP DEFAULT NOW()
 );
 
--- Migration : ajoute first_name / last_name si la table existait déjà
+-- Migration : ajoute first_name / last_name / phone si la table existait déjà
 ALTER TABLE users ADD COLUMN IF NOT EXISTS first_name VARCHAR(100);
 ALTER TABLE users ADD COLUMN IF NOT EXISTS last_name VARCHAR(100);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS phone VARCHAR(30);
 
 -- Offers
 CREATE TABLE IF NOT EXISTS offers (
@@ -25,7 +27,6 @@ CREATE TABLE IF NOT EXISTS offers (
   salary TEXT,
   source VARCHAR(100),
   published_at TIMESTAMP,
-  status VARCHAR(50) DEFAULT 'pending' CHECK (status IN ('pending', 'validated', 'rejected')),
   created_at TIMESTAMP DEFAULT NOW()
 );
 
